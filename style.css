@@ -1,0 +1,367 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --page-background: #0B1120;
+  --cards: #111827;
+  --borders: #1F2937;
+  --text: #F1F5F9;
+  --muted-text: #94A3B8;
+  --chips-background: #172554;
+  --chips-text: #60A5FA;
+  --hero-card: #2563EB;
+  --error-state: #3B1219;
+  --error-border: #7F1D1D;
+  --error-title: #FCA5A5;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background: var(--page-background);
+  color: var(--text);
+  min-height: 100vh;
+}
+section{
+  margin-bottom: 1rem;
+}
+.holder {
+  width: min(100% - 2rem, 1000px);
+  margin: 1.5rem auto 0;
+}
+      /* HEADER */
+header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+h1 {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.page-icon {
+  display: inline-block;
+  background-color: orange;
+  border-radius: 50%;
+  height: 2rem;
+  width: 2rem;
+}
+.celsius, .fahrenheit {
+  padding: 3px 7px;
+  background: var(--hero-card);
+  border: none;
+  border-radius: 5px;
+  color: var(--text);
+  transition: all 0.1s ease;
+}
+.celsius:hover, .fahrenheit:hover{
+ background-color: var(--chips-text);
+ transform: translateY(-1px);
+}
+.celsius.active, .fahrenheit.active {
+  background-color: var(--chips-text);
+  color: var(--page-background);
+}
+.celsius:active, .fahrenheit:active{
+  transform: translateY(0px);
+}
+
+        /* SECTION ONE */
+.search{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+#search{
+  transition: all 0.1s ease;
+}
+#search:hover{
+  background-color: #1644da;
+}
+#search:active{
+  transform: translateY(.7px);
+}
+.search > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+#cityInput {
+  width: 100%;
+  border-radius: 5px;
+  border: none;
+  height: 2.25rem;
+  padding: 0 .75rem;
+}        
+
+#search {
+  padding: 5px 15px;
+  border-radius: 5px;
+  border: var(--borders);
+  background: var(--hero-card);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.recents {
+  display: flex;
+  gap: 1rem;
+}
+.recents ul{
+  display: flex;
+  gap: .5rem;
+  color: var(--chips-text);
+  list-style: none;
+  font-size: .8rem;
+}
+.recents li button{
+  padding: .2rem .6rem;
+  cursor: pointer;
+  background: var(--chips-background);
+  border-radius: 12px;
+  border: 1px solid;
+  color: var(--text);
+}
+.dashboard{
+  width: 100%;
+  background: var(--hero-card);
+  border-radius: 15px;
+  height: 11rem;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+#date{
+  color: #DBEAFE;
+  font-size: .8rem;
+}
+.temperature{
+  font-size: 4rem;
+  font-weight: 550;
+}
+.weather-icon{
+  position: relative;
+  flex: 0 0 9rem;
+  align-self: stretch;
+}
+.weather-one{
+  position: absolute;
+  top: .25rem;
+  right: .75rem;
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: orange;
+  box-shadow: 0 0 2rem rgb(250 204 21 / 35%);
+}
+.weather-two {
+  position: absolute;
+  right: 1rem;
+  bottom: 1.25rem;
+  width: 4.5rem;
+  height: 1.5rem;
+  border-radius: 1rem;
+  background: #F8FAFC;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 15%);
+}
+.weather-two::before,
+.weather-two::after {
+  content: "";
+  position: absolute;
+  bottom: .45rem;
+  border-radius: 50%;
+  background: #F8FAFC;
+}
+.weather-two::before {
+  left: .65rem;
+  width: 1.8rem;
+  height: 1.8rem;
+}
+.weather-two::after {
+  right: .55rem;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+        /* SECTION TWO */
+.weather-info{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.weather-info div{
+  background: var(--cards);
+  border: 1px solid var(--borders);
+  padding: 5px 9px 13px 14px;
+  flex: 1 1 140px;
+  min-width: 0;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.weather-info div h5{
+  color: var(--muted-text);
+}
+
+
+        /* SECTION THREE */
+.next-5{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.next-5 h3 {
+  margin-bottom: 1rem;
+}
+.next-5 div{
+  flex: 1 1 120px;
+  padding: 10px 16px;
+  background: var(--cards);
+  border: 1px solid var(--borders);
+  display: flex;
+  border-radius: 5px;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: .5rem;
+}
+.next-day{
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  background-color: orange;
+  border-radius: 50%;
+}
+.day{
+  color: var(--text);
+}
+
+footer{
+  color: var(--muted-text);
+  margin-top: 2rem;
+  padding: 0 1rem 1rem;
+  text-align: center;
+}
+
+
+/* Layout adjustments for tablets and phones. */
+@media (max-width: 700px) {
+  .weather-info div {
+    flex-basis: calc(50% - .5rem);
+  }
+
+  .next-5 div {
+    flex-basis: calc(33.333% - 1rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .holder {
+    width: calc(100% - 1.5rem);
+    margin-top: 1rem;
+  }
+
+  header {
+    margin-bottom: 1.25rem;
+  }
+
+  .page-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .search {
+    gap: .5rem;
+  }
+
+  #search {
+    padding: .55rem .7rem;
+  }
+
+  .recents {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .5rem;
+  }
+
+  .recents ul {
+    flex-wrap: wrap;
+  }
+
+  .dashboard {
+    min-height: 10rem;
+    height: auto;
+    padding: .85rem;
+  }
+
+  .dashboard .temperature {
+    font-size: 2.5rem;
+  }
+
+  .weather-icon {
+    flex-basis: 6rem;
+  }
+
+  .weather-one {
+    width: 3rem;
+    height: 3rem;
+    right: .25rem;
+  }
+
+  .weather-two {
+    width: 3.5rem;
+    right: .25rem;
+    bottom: 1rem;
+  }
+
+  .weather-two::before {
+    left: .4rem;
+  }
+
+  .weather-two::after {
+    right: .35rem;
+  }
+
+  .weather-info div {
+    flex-basis: calc(50% - .5rem);
+    padding: .6rem;
+  }
+
+  .next-5 {
+    gap: .5rem;
+  }
+
+  .next-5 div {
+    flex-basis: calc(33.333% - .5rem);
+    padding: .6rem .35rem;
+  }
+
+  .next-day {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .weather-icon {
+    flex-basis: 4rem;
+  }
+
+  .weather-one {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .weather-info div {
+    flex-basis: 100%;
+  }
+
+  .next-5 div {
+    flex-basis: calc(50% - .5rem);
+  }
+}

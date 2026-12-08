@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="holder">
+    <header>
+      <div>
+        <h1><span class="page-icon"></span> SkyCast</h1>
+      </div>
+      <div>
+        <button class="celsius"> &deg;C</button>
+        <button class="fahrenheit"> &deg;F</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="search">
+          <div>
+            <input type="text" id="cityInput" placeholder="Search for a city..." aria-label="Search city">
+          </div>
+
+          <div>
+            <button id="search">Search</button>
+          </div>
+        </div>
+
+        <div class="recents">
+          <p>Recent</p>
+          <ul id="recents">
+            
+          </ul>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <div>
+          <div class="weather">
+            <h2 id="city"> </h2>
+            <p><span id="date"> </span></p>
+          </div>
+          <div>
+            <p class="temperature"><span id="city-degree"> - </span> <span class="temperature-unit">°C</span></p>
+          </div>
+          <div>
+            <p id="skies"> </p>
+          </div>
+        </div>
+        <div class="weather-icon">
+          <span class="weather-one"> </span>
+          <div class="weather-two"></div>
+        </div>
+      </section>
+
+      <section class="weather-info">
+        <div>
+          <h5>Feels like</h5>
+          <p><span class="feels-like"> - </span><span class="temperature-unit">°C</span></p>
+        </div>
+        <div>
+          <h5>Humidity</h5>
+          <p><span class="humidity"> - </span>%</p>
+        </div>
+        <div>
+          <h5>Wind</h5>
+          <p><span class="wind"> - </span> <span class="wind-unit">km/h</span></p>
+        </div>
+        <div>
+          <h5>Pressure</h5>
+          <p><span class="pressure"> - </span> hPa</p>
+        </div>
+      </section>
+
+      <section >
+        <h3>Next 5 days</h3>
+        <div class="next-5">
+          <div>
+            <p class="day">Sat</p>
+            <p class="next-day"></p>
+            <p><span class="city-degree"> - </span> <span class="temperature-unit">°C</span></p>
+          </div>
+          <div>
+            <p class="day">Sun</p>
+            <p class="next-day"></p>
+            <p><span class="city-degree"> - </span> <span class="temperature-unit">°C</span></p>
+          </div>
+          <div>
+            <p class="day">Mon</p>
+            <p class="next-day"></p>
+            <p><span class="city-degree"> - </span> <span class="temperature-unit">°C</span></p>
+          </div>
+          <div>
+            <p class="day">Tue</p>
+            <p class="next-day"></p>
+            <p><span class="city-degree"> - </span> <span class="temperature-unit">°C</span></p>
+          </div>
+          <div>
+            <p class="day">Wed</p>
+            <p class="next-day"></p>
+            <p><span class="city-degree"> - </span> <span class="temperature-unit">°C</span></p>
+          </div>
+        </div>
+      </section>  
+    </main>
+  </div>
+
+  <footer>
+      <p>Data from Open-Meteo</p>
+  </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
